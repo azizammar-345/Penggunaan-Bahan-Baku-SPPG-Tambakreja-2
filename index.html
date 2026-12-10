@@ -66,6 +66,99 @@
  .slip-sign-name{font-size:8pt}
 }
 
+
+/* V5: ukuran cetak dikunci ke dua slip setengah halaman A4 */
+@media print {
+  @page { size: A4 portrait; margin: 0 !important; }
+  html, body {
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .side, .top, .pagehead, .no-print { display: none !important; }
+  .layout, .main, .content, #app, #payrollResults {
+    display: block !important;
+    width: 210mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  .payroll-summary { display: none !important; }
+  #slipPrintArea { margin: 0 !important; padding: 0 !important; }
+  .slip-pair {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5mm !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    padding: 5mm !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .slip-pair:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .slip {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 200mm !important;
+    height: 141mm !important;
+    min-height: 141mm !important;
+    max-height: 141mm !important;
+    flex: 0 0 141mm !important;
+    margin: 0 !important;
+    padding: 5mm 6mm !important;
+    overflow: hidden !important;
+    border: 1.5pt solid #111 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-family: "Times New Roman", serif !important;
+  }
+  .slip-header {
+    display: grid !important;
+    grid-template-columns: 22mm 1fr !important;
+    gap: 3mm !important;
+    align-items: center !important;
+    padding-bottom: 2.5mm !important;
+    margin: 0 0 2.5mm !important;
+    border-bottom: 1.5pt solid #111 !important;
+  }
+  .slip-logo { width: 19mm !important; height: 19mm !important; object-fit: contain !important; }
+  .slip-org { color: #111 !important; font-size: 10pt !important; line-height: 1.25 !important; }
+  .slip-address { color: #111 !important; font-size: 9pt !important; line-height: 1.25 !important; }
+  .slip-meta { font-size: 9pt !important; margin: 2mm 0 3mm !important; }
+  .slip-details { width: 100% !important; font-size: 10pt !important; line-height: 1.4 !important; border-collapse: collapse !important; }
+  .slip-details td { padding: .7mm 1mm !important; border: 0 !important; }
+  .slip-signatures {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2mm !important;
+    margin-top: auto !important;
+    padding-top: 2.5mm !important;
+    border-top: 1.5pt solid #111 !important;
+    text-align: center !important;
+    font-size: 9pt !important;
+  }
+  .slip-sign-space { height: 19mm !important; }
+  .slip-sign-name { font-size: 8.5pt !important; white-space: nowrap !important; }
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
@@ -299,16 +392,109 @@ function printOneSlip(id){
  const r=payrollRows[index],sequence=index+1;
  const w=window.open('','_blank');if(!w){toast('Izinkan pop-up browser untuk mencetak slip.');return}
  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Slip Gaji - ${esc(r.name)}</title><style>
- @page{size:A4 portrait;margin:7mm}*{box-sizing:border-box}body{font-family:"Times New Roman",serif;color:#111;margin:0}
- .slip-pair{height:282mm;display:flex;flex-direction:column;gap:4mm;page-break-after:always;break-after:page;overflow:hidden}
- .slip{height:139mm;min-height:139mm;max-height:139mm;border:2px solid #111;padding:4mm 5mm;overflow:hidden}
+ @page{size:A4 portrait;margin:0}*{box-sizing:border-box}html,body{width:210mm;margin:0;padding:0;font-family:"Times New Roman",serif;color:#111}
+ .slip-pair{width:210mm;height:297mm;padding:5mm;display:flex;flex-direction:column;gap:5mm;page-break-after:always;break-after:page;overflow:hidden}
+ .slip{width:200mm;height:141mm;min-height:141mm;max-height:141mm;flex:0 0 141mm;border:1.5pt solid #111;padding:5mm 6mm;overflow:hidden;display:flex;flex-direction:column}
  .slip-header{display:grid;grid-template-columns:22mm 1fr;align-items:center;gap:3mm;text-align:center;border-bottom:2px solid #111;padding-bottom:2mm;margin-bottom:2mm}
  .slip-logo{width:19mm;height:19mm;object-fit:contain;margin:auto}.slip-org{font-size:10pt;font-weight:bold}.slip-address{font-size:8.5pt;font-weight:bold}
  .slip-meta{display:flex;justify-content:space-between;font-size:8.5pt;font-weight:bold;margin:2mm 0}
  .slip-details{font-size:9.5pt;line-height:1.25;width:100%;border-collapse:collapse}.slip-details td{padding:.3mm 1mm}
- .slip-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;border-top:2px solid #111;margin-top:3mm;padding-top:2mm;text-align:center;font-size:8.5pt}
- .slip-sign-space{height:17mm}.slip-sign-name{font-size:8pt;white-space:nowrap}
- </style></head><body><div class="slip-pair">${slipHTML(r,sequence)}${slipHTML(r,sequence)}</div><script>window.onload=()=>window.print()<\/script></body></html>`);
+ .slip-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;border-top:1.5pt solid #111;margin-top:auto;padding-top:2.5mm;text-align:center;font-size:9pt}
+ .slip-sign-space{height:19mm}.slip-sign-name{font-size:8.5pt;white-space:nowrap}
+ 
+/* V5: ukuran cetak dikunci ke dua slip setengah halaman A4 */
+@media print {
+  @page { size: A4 portrait; margin: 0 !important; }
+  html, body {
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .side, .top, .pagehead, .no-print { display: none !important; }
+  .layout, .main, .content, #app, #payrollResults {
+    display: block !important;
+    width: 210mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+  .payroll-summary { display: none !important; }
+  #slipPrintArea { margin: 0 !important; padding: 0 !important; }
+  .slip-pair {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5mm !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    padding: 5mm !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+  .slip-pair:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  .slip {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 200mm !important;
+    height: 141mm !important;
+    min-height: 141mm !important;
+    max-height: 141mm !important;
+    flex: 0 0 141mm !important;
+    margin: 0 !important;
+    padding: 5mm 6mm !important;
+    overflow: hidden !important;
+    border: 1.5pt solid #111 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    color: #111 !important;
+    font-family: "Times New Roman", serif !important;
+  }
+  .slip-header {
+    display: grid !important;
+    grid-template-columns: 22mm 1fr !important;
+    gap: 3mm !important;
+    align-items: center !important;
+    padding-bottom: 2.5mm !important;
+    margin: 0 0 2.5mm !important;
+    border-bottom: 1.5pt solid #111 !important;
+  }
+  .slip-logo { width: 19mm !important; height: 19mm !important; object-fit: contain !important; }
+  .slip-org { color: #111 !important; font-size: 10pt !important; line-height: 1.25 !important; }
+  .slip-address { color: #111 !important; font-size: 9pt !important; line-height: 1.25 !important; }
+  .slip-meta { font-size: 9pt !important; margin: 2mm 0 3mm !important; }
+  .slip-details { width: 100% !important; font-size: 10pt !important; line-height: 1.4 !important; border-collapse: collapse !important; }
+  .slip-details td { padding: .7mm 1mm !important; border: 0 !important; }
+  .slip-signatures {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 2mm !important;
+    margin-top: auto !important;
+    padding-top: 2.5mm !important;
+    border-top: 1.5pt solid #111 !important;
+    text-align: center !important;
+    font-size: 9pt !important;
+  }
+  .slip-sign-space { height: 19mm !important; }
+  .slip-sign-name { font-size: 8.5pt !important; white-space: nowrap !important; }
+}
+
+</style></head><body><div class="slip-pair">${slipHTML(r,sequence)}${slipHTML(r,sequence)}</div><script>window.onload=()=>window.print()<\/script></body></html>`);
  w.document.close();
 }
 
