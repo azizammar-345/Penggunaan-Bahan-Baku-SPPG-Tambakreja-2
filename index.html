@@ -9,7 +9,65 @@
 .layout{display:flex;min-height:100vh}.side{width:245px;background:#102f50;color:white;padding:22px 15px;flex-shrink:0}.brand{font-size:18px;font-weight:800;letter-spacing:.3px;padding:5px 10px 24px}.brand small{display:block;color:#a9c4df;font-size:10px;letter-spacing:1.5px;margin-top:3px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:#d5e2ef;text-align:left;padding:11px 12px;border-radius:9px;cursor:pointer;font-size:13px}.nav button.active,.nav button:hover{background:#214c75;color:#fff}.nav .section{font-size:10px;color:#8faac4;padding:18px 12px 5px;letter-spacing:1.2px}.main{flex:1;min-width:0}.top{height:65px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.top small{color:var(--muted)}.content{padding:26px;max-width:1400px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;gap:12px}.pagehead h1{font-size:23px;margin:0 0 4px}.muted{color:var(--muted)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.cols{grid-template-columns:1.25fr .75fr}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 2px 7px #17395b08}.card h3{font-size:15px;margin:0 0 14px}.statlabel{font-size:12px;color:var(--muted)}.stat{font-size:27px;font-weight:750;margin-top:5px}.statnote{font-size:11px;color:var(--muted);margin-top:3px}.btn{border:0;border-radius:8px;padding:9px 13px;background:var(--blue);color:white;font-weight:650;cursor:pointer}.btn.secondary{background:#eaf1f8;color:var(--navy)}.btn.ghost{background:white;color:var(--navy);border:1px solid var(--line)}.btn.danger{background:#fff0f0;color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap}.field{display:grid;gap:5px;margin-bottom:12px}.field label{font-size:12px;font-weight:650;color:#465a70}.field input,.field select,.field textarea{width:100%;border:1px solid #d8e1eb;border-radius:8px;padding:10px;background:white;color:var(--ink);font:inherit}.field textarea{min-height:70px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.formgrid .wide{grid-column:1/-1}table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#718096;background:#f8fafc;font-weight:650}td,th{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:top}.pill{display:inline-block;border-radius:30px;padding:3px 8px;font-size:10px;background:#eaf1f8;color:#315b83}.pill.good{background:#e5f5ee;color:var(--green)}.pill.warn{background:#fff4df;color:var(--amber)}.result{background:#edf5fc;border:1px solid #d7e7f6;border-radius:11px;padding:14px;margin:12px 0}.result strong{font-size:26px;color:var(--navy)}.hidden{display:none!important}.empty{padding:25px;text-align:center;color:var(--muted)}.bar{height:8px;background:#edf1f5;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:#3c83bd}.autocomplete-wrap{position:relative}.suggestions{position:absolute;z-index:5;top:100%;left:0;right:0;background:#fff;border:1px solid #d8e1eb;border-radius:8px;box-shadow:0 8px 20px #17395b18;max-height:220px;overflow:auto}.suggestions button{display:block;width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #edf1f5;padding:10px 12px;cursor:pointer;color:var(--ink)}.suggestions button:hover{background:#edf5fc}.suggestions small{display:block;color:var(--muted);font-size:11px}.recipe-row{display:grid;grid-template-columns:1fr 100px 80px 30px;gap:8px;align-items:center;margin-bottom:8px}.recipe-row input,.recipe-row select{min-width:0;width:100%;padding:8px;border:1px solid var(--line);border-radius:7px}.toast{position:fixed;right:20px;bottom:20px;background:#153c60;color:white;padding:12px 16px;border-radius:9px;display:none;z-index:10}.mobile{display:none}
 @media(max-width:850px){.side{width:195px}.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.content{padding:18px}.top{padding:0 18px}}
 @media(max-width:600px){.layout{display:block}.side{width:100%;padding:12px}.brand{padding:3px 7px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px}.nav .section{display:none}.top{height:50px}.content{padding:14px}.stats{gap:9px}.card{padding:14px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.pagehead{display:block}.pagehead .actions{margin-top:12px}.recipe-row{grid-template-columns:1fr 75px 65px 25px}}
+
+.payroll-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filepick{display:inline-flex;align-items:center;gap:8px;background:#eaf1f8;color:var(--navy);border:1px solid var(--line);padding:9px 13px;border-radius:8px;font-weight:650;cursor:pointer}
+.slip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.slip{border:1px solid #dce4ed;border-radius:12px;padding:16px;background:white}
+.slip h3{margin:0 0 3px}.slip .slip-org{font-size:11px;letter-spacing:.7px;color:#60758b;font-weight:700}
+.slip .amount{font-size:23px;font-weight:800;color:var(--navy);margin:10px 0}
+.slip table td{padding:6px 2px;border:0}.slip table tr:last-child td{border-top:1px solid var(--line);font-weight:750;padding-top:10px}
+.payroll-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.payroll-summary .card{padding:13px}
+@media(max-width:600px){.payroll-summary{grid-template-columns:1fr}}
+@media print{
+  body{background:white!important}.side,.top,.pagehead,.no-print{display:none!important}
+  .layout,.main,.content{display:block!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+  #app{display:block!important}.slip-grid{display:block!important}
+  .slip{break-inside:avoid;page-break-inside:avoid;border:1px solid #999;margin:0 0 14px;padding:18px}
+  .slip h3{font-size:18px}.slip .amount{font-size:22px}
+}
+
+
+.slip-pair{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.slip{background:#fff;color:#111;border:2px solid #111;border-radius:0;padding:12px 16px;min-height:0;font-family:"Times New Roman",serif;box-shadow:none}
+.slip-header{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:10px;text-align:center;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:8px}
+.slip-logo{width:66px;height:66px;object-fit:contain;margin:auto}
+.slip-org{font-size:12px;font-weight:bold;letter-spacing:0;color:#111}
+.slip-address{font-size:11px;font-weight:bold;color:#111}
+.slip-title{font-size:14px;font-weight:bold;text-align:center;margin:5px 0}
+.slip-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:bold;margin:7px 0}
+.slip-details{font-size:12px;line-height:1.45;width:100%;border-collapse:collapse}
+.slip-details td{padding:1px 3px;border:0}
+.slip-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border-top:2px solid #111;margin-top:10px;padding-top:8px;text-align:center;font-size:11px}
+.slip-sign-space{height:42px}
+.slip-sign-name{font-size:10px;white-space:nowrap}
+.logo-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo-preview{width:62px;height:62px;border:1px dashed #b8c4d1;border-radius:8px;object-fit:contain;background:#fff}
+@page{size:A4 portrait;margin:7mm}
+@media print{
+ body{background:#fff!important}
+ .side,.top,.pagehead,.no-print{display:none!important}
+ .layout,.main,.content{display:block!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important}
+ #app{display:block!important}
+ #payrollResults{margin:0!important}
+ .payroll-summary{display:none!important}
+ .slip-pair{height:282mm;gap:4mm;margin:0;page-break-after:always;break-after:page;overflow:hidden}
+ .slip{height:139mm;min-height:139mm;max-height:139mm;padding:4mm 5mm;box-sizing:border-box;overflow:hidden;box-shadow:none}
+ .slip-header{grid-template-columns:22mm 1fr;gap:3mm;padding-bottom:2mm;margin-bottom:2mm}
+ .slip-logo{width:19mm;height:19mm}
+ .slip-org{font-size:10pt}.slip-address{font-size:8.5pt}
+ .slip-title{font-size:11pt;margin:1.5mm 0}
+ .slip-meta{font-size:8.5pt;margin:2mm 0}
+ .slip-details{font-size:9.5pt;line-height:1.25}
+ .slip-details td{padding:.3mm 1mm}
+ .slip-signatures{margin-top:3mm;padding-top:2mm;font-size:8.5pt}
+ .slip-sign-space{height:17mm}
+ .slip-sign-name{font-size:8pt}
+}
+
 </style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -26,6 +84,7 @@
 <button data-page="recommend">★ &nbsp; Rekomendasi Menu</button>
 <div class="section">DATA & ADMIN</div>
 <button data-page="reports">⇩ &nbsp; Laporan & Data</button>
+<button data-page="payroll">▤ &nbsp; Slip Gaji Relawan</button>
 <button data-page="users">♙ &nbsp; Pengguna & Akses</button>
 </nav></aside>
 <main class="main"><header class="top"><div><b id="crumb">Dashboard</b><br><small>Perencanaan bahan baku & evaluasi menu MBG</small></div><div><span class="pill good">● Prototipe lokal</span></div></header>
@@ -45,10 +104,10 @@ function save(){localStorage.setItem(KEY,JSON.stringify(db))}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function num(n){return Number(n||0).toLocaleString('id-ID',{maximumFractionDigits:2})}
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
-function go(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Dashboard',planner:'Perencanaan Produksi',recipes:'Database Resep',history:'Riwayat Produksi',evaluation:'Evaluasi Menu',waste:'Food Waste',recommend:'Rekomendasi Menu',reports:'Laporan & Data',users:'Pengguna & Akses'})[p];render()}
+function go(p){page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({dashboard:'Dashboard',planner:'Perencanaan Produksi',recipes:'Database Resep',history:'Riwayat Produksi',evaluation:'Evaluasi Menu',waste:'Food Waste',recommend:'Rekomendasi Menu',reports:'Laporan & Data',payroll:'Slip Gaji Relawan',users:'Pengguna & Akses'})[p];render()}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
 function shell(title,sub,body,actions=''){document.getElementById('app').innerHTML=`<div class="pagehead"><div><h1>${title}</h1><div class="muted">${sub}</div></div><div class="actions">${actions}</div></div>${body}`}
-function render(){({dashboard,planner,recipes,history,evaluation,waste,recommend,reports,users})[page]()}
+function render(){({dashboard,planner,recipes,history,evaluation,waste,recommend,reports,payroll,users})[page]()}
 function dashboard(){let total=db.productions.length,evals=db.evaluations,avg=evals.length?evals.reduce((a,x)=>a+x.like,0)/evals.length:0,waste=db.wastes.reduce((a,x)=>a+x.kg,0);shell('Dashboard','Ringkasan aktivitas dan performa dapur SPPG',`
 <div class="grid stats">
 <div class="card"><div class="statlabel">Database resep</div><div class="stat">${db.recipes.length}</div><div class="statnote">Menu tersimpan</div></div>
@@ -94,6 +153,171 @@ function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 function exportCSV(type){let arr=db[type]||[],rows;if(type==='recipes')rows=[['Menu','Kategori','Bahan','Jumlah per porsi','Satuan','Catatan'],...arr.flatMap(r=>r.ingredients.map(i=>[r.name,r.category,i[0],i[1],i[2],r.notes]))];else if(type==='productions')rows=[['Tanggal','Menu','Penerima','Status','Bahan','Rencana','Aktual','Satuan'],...arr.flatMap(p=>(p.planned||[]).map((x,i)=>[p.date,p.menu,p.people,p.status,x.name,x.qty,p.actual?.[i]?.qty??'',x.unit]))];else if(type==='evaluations')rows=[['Tanggal','Menu','Responden','Menyukai','Persentase','Catatan'],...arr.map(x=>[x.date,x.menu,x.total,x.likeCount,x.like,x.notes])];else rows=[['Tanggal','Menu','Jenis sisa','Berat kg','Penyebab'],...arr.map(x=>[x.date,x.menu,x.type,x.kg,x.cause])];let blob=new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mbg-'+type+'.csv';a.click();URL.revokeObjectURL(a.href)}
 function backup(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mbg-smart-kitchen-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function restore(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let d=JSON.parse(rd.result);if(!d.recipes||!d.productions||!d.evaluations||!d.wastes)throw Error();db=d;save();toast('Backup berhasil dipulihkan.');go('dashboard')}catch(err){toast('File backup tidak valid.')}};rd.readAsText(f)}
+
+let payrollRows=[];
+let payrollLogo=localStorage.getItem('sppg-tambakreja-slip-logo')||'';
+function payroll(){
+shell('Slip Gaji Relawan','Format dua rangkap dalam satu kertas A4 · Periode pembayaran dua minggu',`
+<div class="grid cols no-print">
+ <div class="card">
+  <h3>1. Template Excel</h3>
+  <p class="muted">Unduh template, isi satu baris untuk setiap relawan, lalu unggah kembali.</p>
+  <button class="btn secondary" onclick="downloadPayrollTemplate()">⬇ Unduh template Excel</button>
+  <p class="muted" style="font-size:11px;margin-top:10px">Periode diisi sesuai tanggal pembayaran dua mingguan, misalnya 14–26 September 2026.</p>
+ </div>
+ <div class="card">
+  <h3>2. Unggah data gaji</h3>
+  <p class="muted">Format file .xlsx atau .xls sesuai template.</p>
+  <label class="filepick">📎 Pilih file Excel <input id="payrollFile" type="file" accept=".xlsx,.xls" hidden onchange="importPayroll(event)"></label>
+  <div id="payrollUploadStatus" class="muted" style="font-size:12px;margin-top:10px">Belum ada file yang diunggah.</div>
+ </div>
+ <div class="card">
+  <h3>3. Logo SPPG</h3>
+  <div class="logo-control">
+   <img id="payrollLogoPreview" class="logo-preview" src="${payrollLogo||''}" ${payrollLogo?'':'style="display:none"'} alt="Logo SPPG">
+   <div>
+    <label class="filepick">🖼 Unggah logo <input type="file" accept="image/*" hidden onchange="uploadPayrollLogo(event)"></label>
+    <button class="btn ghost" style="margin-top:7px" onclick="removePayrollLogo()">Hapus logo</button>
+   </div>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:8px">Logo akan tampil pada kedua rangkap slip dan disimpan di browser ini.</p>
+ </div>
+</div>
+<div id="payrollResults" style="margin-top:16px"><div class="card empty">Unggah Excel untuk membuat slip gaji. Setiap relawan akan mendapat dua slip identik dalam satu halaman A4.</div></div>
+<div class="card no-print" style="margin-top:16px"><h3>Format slip</h3>
+<ul><li>Nomor urut relawan otomatis berdasarkan urutan data Excel.</li><li>Periode pembayaran dua minggu sesuai kolom Periode.</li><li>Nama, jenis pekerjaan, gaji pokok, total hari kerja, dan total penerimaan.</li><li>Tanda tangan Penerima, Mengetahui, dan Menyetujui.</li><li>Dua rangkap identik pada satu kertas A4 portrait.</li></ul>
+<p class="muted" style="font-size:11px">Total penerimaan = Honor Pokok + Tunjangan − Potongan. Kolom Tunjangan dan Potongan boleh diisi 0 bila tidak digunakan.</p>
+</div>`)
+}
+function uploadPayrollLogo(ev){
+ const file=ev.target.files?.[0];if(!file)return;
+ if(!file.type.startsWith('image/')){toast('Pilih file gambar untuk logo.');return}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const image=new Image();
+  image.onload=()=>{
+   const scale=Math.min(1,500/Math.max(image.width,image.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);
+   const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);
+   payrollLogo=canvas.toDataURL('image/png');
+   try{localStorage.setItem('sppg-tambakreja-slip-logo',payrollLogo)}catch(e){toast('Logo terlalu besar untuk penyimpanan browser.');return}
+   const preview=document.getElementById('payrollLogoPreview');preview.src=payrollLogo;preview.style.display='block';
+   toast('Logo SPPG berhasil dipasang pada slip.');
+   if(payrollRows.length)renderPayrollResults();
+  };
+  image.src=reader.result;
+ };
+ reader.readAsDataURL(file);
+}
+function removePayrollLogo(){
+ payrollLogo='';localStorage.removeItem('sppg-tambakreja-slip-logo');
+ const preview=document.getElementById('payrollLogoPreview');if(preview){preview.removeAttribute('src');preview.style.display='none'}
+ if(payrollRows.length)renderPayrollResults();
+ toast('Logo slip dihapus dari browser ini.');
+}
+
+function downloadPayrollTemplate(){
+ if(!window.XLSX){toast('Pustaka Excel belum termuat. Periksa koneksi internet lalu muat ulang halaman.');return}
+ const headers=['Periode','Nama Relawan','Jabatan','Hari Kerja','Honor Pokok','Tunjangan','Potongan','Keterangan'];
+ const rows=[headers,['Desember 2026','Contoh: Nama Relawan','Contoh: Persiapan',22,0,0,0,'Hapus baris contoh sebelum digunakan']];
+ const ws=XLSX.utils.aoa_to_sheet(rows);
+ ws['!cols']=[{wch:20},{wch:28},{wch:22},{wch:13},{wch:18},{wch:16},{wch:16},{wch:32}];
+ ws['!autofilter']={ref:'A1:H2'};
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Data Gaji');
+ const guide=XLSX.utils.aoa_to_sheet([
+ ['PETUNJUK TEMPLATE SLIP GAJI RELAWAN'],
+ ['Isi satu baris untuk setiap relawan. Gunakan judul kolom persis seperti pada sheet Data Gaji.'],
+ ['Honor Pokok, Tunjangan, dan Potongan diisi angka Rupiah tanpa mengetik simbol Rp.'],
+ ['Total diterima dihitung otomatis oleh aplikasi: Honor Pokok + Tunjangan - Potongan.'],
+ ['Hapus baris contoh sebelum mengunggah file. Jangan mengubah nama kolom.']
+ ]);
+ guide['!cols']=[{wch:115}];XLSX.utils.book_append_sheet(wb,guide,'Petunjuk');
+ XLSX.writeFile(wb,'Template_Slip_Gaji_Relawan_SPPG.xlsx');
+}
+function importPayroll(ev){
+ const file=ev.target.files?.[0];if(!file)return;
+ const status=document.getElementById('payrollUploadStatus');
+ if(!window.XLSX){status.textContent='Pustaka Excel belum termuat. Periksa koneksi internet.';return}
+ const reader=new FileReader();
+ reader.onload=e=>{
+  try{
+   const wb=XLSX.read(e.target.result,{type:'array'});
+   const ws=wb.Sheets['Data Gaji']||wb.Sheets[wb.SheetNames[0]];
+   const data=XLSX.utils.sheet_to_json(ws,{defval:'',raw:true});
+   const required=['Periode','Nama Relawan','Jabatan','Hari Kerja','Honor Pokok','Tunjangan','Potongan','Keterangan'];
+   if(!data.length)throw new Error('Sheet tidak berisi data.');
+   const missing=required.filter(k=>!Object.prototype.hasOwnProperty.call(data[0],k));
+   if(missing.length)throw new Error('Kolom tidak sesuai template. Kolom yang belum ada: '+missing.join(', '));
+   payrollRows=data.filter(r=>String(r['Nama Relawan']||'').trim()&&!String(r['Nama Relawan']).toLowerCase().startsWith('contoh:')).map((r,i)=>{
+    const base=Number(r['Honor Pokok'])||0,allow=Number(r['Tunjangan'])||0,deduct=Number(r['Potongan'])||0;
+    return {id:i,period:String(r['Periode']||''),name:String(r['Nama Relawan']).trim(),role:String(r['Jabatan']||''),days:Number(r['Hari Kerja'])||0,base,allow,deduct,note:String(r['Keterangan']||''),total:base+allow-deduct};
+   });
+   if(!payrollRows.length)throw new Error('Tidak ada baris relawan yang valid. Isi data mulai baris kedua.');
+   if(payrollRows.some(r=>r.total<0))throw new Error('Ada total gaji negatif. Periksa honor dan potongan.');
+   status.textContent=`Berhasil membaca ${payrollRows.length} data relawan dari ${file.name}.`;
+   renderPayrollResults();
+  }catch(err){payrollRows=[];status.textContent='Gagal membaca file: '+err.message;document.getElementById('payrollResults').innerHTML='<div class="card empty">Periksa kembali file Excel dan gunakan template yang disediakan.</div>'}
+ };
+ reader.readAsArrayBuffer(file);
+}
+function rupiah(n){return 'Rp '+Number(n||0).toLocaleString('id-ID',{maximumFractionDigits:0})}
+function renderPayrollResults(){
+ const total=payrollRows.reduce((a,r)=>a+r.total,0),periods=[...new Set(payrollRows.map(r=>r.period).filter(Boolean))];
+ document.getElementById('payrollResults').innerHTML=`
+ <div class="payroll-summary">
+  <div class="card"><div class="statlabel">Jumlah relawan</div><div class="stat">${payrollRows.length}</div></div>
+  <div class="card"><div class="statlabel">Total pembayaran</div><div class="stat" style="font-size:21px">${rupiah(total)}</div></div>
+  <div class="card"><div class="statlabel">Periode</div><div style="font-size:18px;font-weight:750;margin-top:8px">${esc(periods.join(', ')||'—')}</div></div>
+ </div>
+ <div class="card no-print"><div class="actions" style="justify-content:space-between;margin-bottom:12px"><b>Daftar slip gaji</b><div class="actions"><button class="btn secondary" onclick="exportPayrollCSV()">Ekspor rekap CSV</button><button class="btn" onclick="window.print()">Cetak semua slip</button></div></div>
+ <div style="overflow:auto"><table><tr><th>Nama relawan</th><th>Jabatan</th><th>Hari kerja</th><th>Honor pokok</th><th>Tunjangan</th><th>Potongan</th><th>Total diterima</th><th>Slip</th></tr>
+ ${payrollRows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.role)}</td><td>${r.days}</td><td>${rupiah(r.base)}</td><td>${rupiah(r.allow)}</td><td>${rupiah(r.deduct)}</td><td><b>${rupiah(r.total)}</b></td><td><button class="btn secondary" onclick="printOneSlip(${r.id})">Cetak</button></td></tr>`).join('')}
+ </table></div></div>
+ <div id="slipPrintArea" style="margin-top:14px">${payrollRows.map((r,i)=>`<div class="slip-pair">${slipHTML(r,i+1)}${slipHTML(r,i+1)}</div>`).join('')}</div>`;
+}
+function slipHTML(r,sequence=1){return `<article class="slip">
+ <div class="slip-header">
+  ${payrollLogo?`<img class="slip-logo" src="${payrollLogo}" alt="Logo SPPG">`:`<div class="slip-logo" style="border:1px dashed #aaa;display:flex;align-items:center;justify-content:center;font-size:9px;color:#777">LOGO</div>`}
+  <div><div class="slip-org">SATUAN PELAYANAN PEMENUHAN GIZI</div><div class="slip-org">CILACAP CILACAP SELATAN TAMBAKREJA 2</div><div class="slip-address">Jl. Panjaitan, Kel. Tambakreja, Kec. Cilacap Selatan, Kab. Cilacap</div></div>
+ </div>
+ <div class="slip-meta"><span>Nomor Urut Relawan : ${sequence}</span><span>Periode: ${esc(r.period||'—')}</span></div>
+ <table class="slip-details">
+  <tr><td style="width:18%">Nama</td><td style="width:3%">:</td><td><b>${esc(r.name)}</b></td></tr>
+  <tr><td>Jenis Pekerjaan</td><td>:</td><td>${esc(r.role||'—')}</td></tr>
+  <tr><td>Gaji Pokok</td><td>:</td><td>${rupiah(r.base)}</td></tr>
+  <tr><td>Total Hari Kerja</td><td>:</td><td>${num(r.days)} Hari</td></tr>
+  <tr><td>Total Penerimaan</td><td>:</td><td><b>${rupiah(r.total)}</b></td></tr>
+ </table>
+ <div class="slip-signatures">
+  <div><div>Penerima</div><div class="slip-sign-space"></div><div class="slip-sign-name">................................</div></div>
+  <div><div>Mengetahui</div><div class="slip-sign-space"></div><div class="slip-sign-name">Istiqomaturrokhmah, S.Ak.</div></div>
+  <div><div>Menyetujui</div><div class="slip-sign-space"></div><div class="slip-sign-name">Aziz Ammar, S.T.</div></div>
+ </div>
+ </article>`}
+function printOneSlip(id){
+ const index=payrollRows.findIndex(x=>x.id===id);if(index<0)return;
+ const r=payrollRows[index],sequence=index+1;
+ const w=window.open('','_blank');if(!w){toast('Izinkan pop-up browser untuk mencetak slip.');return}
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Slip Gaji - ${esc(r.name)}</title><style>
+ @page{size:A4 portrait;margin:7mm}*{box-sizing:border-box}body{font-family:"Times New Roman",serif;color:#111;margin:0}
+ .slip-pair{height:282mm;display:flex;flex-direction:column;gap:4mm;page-break-after:always;break-after:page;overflow:hidden}
+ .slip{height:139mm;min-height:139mm;max-height:139mm;border:2px solid #111;padding:4mm 5mm;overflow:hidden}
+ .slip-header{display:grid;grid-template-columns:22mm 1fr;align-items:center;gap:3mm;text-align:center;border-bottom:2px solid #111;padding-bottom:2mm;margin-bottom:2mm}
+ .slip-logo{width:19mm;height:19mm;object-fit:contain;margin:auto}.slip-org{font-size:10pt;font-weight:bold}.slip-address{font-size:8.5pt;font-weight:bold}
+ .slip-meta{display:flex;justify-content:space-between;font-size:8.5pt;font-weight:bold;margin:2mm 0}
+ .slip-details{font-size:9.5pt;line-height:1.25;width:100%;border-collapse:collapse}.slip-details td{padding:.3mm 1mm}
+ .slip-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;border-top:2px solid #111;margin-top:3mm;padding-top:2mm;text-align:center;font-size:8.5pt}
+ .slip-sign-space{height:17mm}.slip-sign-name{font-size:8pt;white-space:nowrap}
+ </style></head><body><div class="slip-pair">${slipHTML(r,sequence)}${slipHTML(r,sequence)}</div><script>window.onload=()=>window.print()<\/script></body></html>`);
+ w.document.close();
+}
+
+function exportPayrollCSV(){
+ const rows=[['Periode','Nama Relawan','Jabatan','Hari Kerja','Honor Pokok','Tunjangan','Potongan','Total Diterima','Keterangan'],...payrollRows.map(r=>[r.period,r.name,r.role,r.days,r.base,r.allow,r.deduct,r.total,r.note])];
+ const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Rekap_Slip_Gaji_Relawan.csv';a.click();URL.revokeObjectURL(a.href);
+}
+
 function users(){shell('Pengguna & Hak Akses','Contoh struktur peran untuk implementasi multiuser',`<div class="card"><div class="pill warn">Simulasi hak akses — belum ada login sungguhan</div><table style="margin-top:12px"><tr><th>Peran</th><th>Hak akses yang direncanakan</th></tr><tr><td><b>Kepala SPPG</b></td><td>Semua modul, laporan, persetujuan dan pengelolaan akun.</td></tr><tr><td><b>Ahli Gizi</b></td><td>Database resep, standar gramasi, validasi menu, evaluasi gizi.</td></tr><tr><td><b>Bagian Dapur</b></td><td>Melihat rencana produksi, input realisasi bahan dan food waste.</td></tr></table><p class="muted">Versi ini berjalan di satu browser/perangkat. Agar beberapa orang dapat memakai data yang sama, diperlukan backend, database online, autentikasi dan pengaturan keamanan.</p></div>`)}
 render();
 </script></body></html>
