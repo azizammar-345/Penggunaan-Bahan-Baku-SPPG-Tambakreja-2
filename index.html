@@ -172,10 +172,10 @@
 .slip{
   box-sizing:border-box !important;
   width:180mm !important;
-  height:75mm !important;
-  min-height:75mm !important;
-  max-height:75mm !important;
-  flex:0 0 75mm !important;
+  height:80mm !important;
+  min-height:80mm !important;
+  max-height:80mm !important;
+  flex:0 0 80mm !important;
   padding:4mm 5mm !important;
   display:flex !important;
   flex-direction:column !important;
@@ -210,8 +210,8 @@
   .slip-pair:last-child{page-break-after:auto !important;break-after:auto !important}
   .slip{
     box-sizing:border-box !important;
-    width:180mm !important;height:75mm !important;min-height:75mm !important;max-height:75mm !important;
-    flex:0 0 75mm !important;
+    width:180mm !important;height:80mm !important;min-height:80mm !important;max-height:80mm !important;
+    flex:0 0 80mm !important;
     margin:0 !important;padding:3mm 4mm !important;
     border:1.2pt solid #000 !important;border-radius:0 !important;
     box-shadow:none !important;overflow:hidden !important;
@@ -477,7 +477,7 @@ function printOneSlip(id){
  *{box-sizing:border-box}
  html,body{width:210mm;margin:0;padding:0;font-family:"Times New Roman",serif;color:#000;background:#fff}
  .slip-pair{width:210mm;height:297mm;padding:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8mm;overflow:hidden;page-break-after:always;break-after:page}
- .slip{width:180mm;height:75mm;min-height:75mm;max-height:75mm;flex:0 0 75mm;margin:0;padding:3mm 4mm;border:1.2pt solid #000;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#000;font-family:"Times New Roman",serif}
+ .slip{width:180mm;height:80mm;min-height:80mm;max-height:80mm;flex:0 0 80mm;margin:0;padding:3mm 4mm;border:1.2pt solid #000;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#000;font-family:"Times New Roman",serif}
  .slip-header{display:grid;grid-template-columns:17mm 1fr;align-items:center;gap:2mm;text-align:center;border-bottom:1pt solid #000;padding-bottom:1.5mm;margin:0 0 1.5mm}
  .slip-logo{width:15mm;height:15mm;object-fit:contain;margin:auto}
  .slip-org{font-size:8.5pt;line-height:1.15;font-weight:bold;color:#000}
@@ -486,7 +486,7 @@ function printOneSlip(id){
  .slip-details{width:100%;font-size:8pt;line-height:1.12;border-collapse:collapse;color:#000}
  .slip-details td{padding:.25mm .6mm;border:0}
  .slip-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm;border-top:1pt solid #000;margin-top:auto;padding-top:1.5mm;text-align:center;font-size:7.5pt;color:#000}
- .slip-sign-space{height:9mm}.slip-sign-name{font-size:7pt;white-space:nowrap;color:#000}
+ .slip-sign-space{height:17mm}.slip-sign-name{font-size:7pt;white-space:nowrap;color:#000}
  </style></head><body><div class="slip-pair">${slipHTML(r,sequence)}${slipHTML(r,sequence)}</div><script>window.onload=()=>window.print()<\/script></body></html>`);
  w.document.close();
 }
