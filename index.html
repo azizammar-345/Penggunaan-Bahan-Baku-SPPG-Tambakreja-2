@@ -443,7 +443,7 @@ function renderPayrollResults(){
   <div class="card"><div class="statlabel">Total pembayaran</div><div class="stat" style="font-size:21px">${rupiah(total)}</div></div>
   <div class="card"><div class="statlabel">Periode</div><div style="font-size:18px;font-weight:750;margin-top:8px">${esc(periods.join(', ')||'—')}</div></div>
  </div>
- <div class="card no-print"><div class="actions" style="justify-content:space-between;margin-bottom:12px"><b>Daftar slip gaji</b><div class="actions"><button class="btn secondary" onclick="exportPayrollCSV()">Ekspor rekap CSV</button><button class="btn" onclick="window.print()">Cetak semua slip</button></div></div>
+ <div class="card no-print"><div class="actions" style="justify-content:space-between;margin-bottom:12px"><b>Daftar slip gaji</b><div class="actions"><button class="btn secondary" onclick="exportPayrollCSV()">Ekspor rekap CSV</button><button class="btn" onclick="printAllSlips()">Cetak semua slip</button></div></div>
  <div style="overflow:auto"><table><tr><th>Nama relawan</th><th>Jabatan</th><th>Hari kerja</th><th>Honor pokok</th><th>Tunjangan</th><th>Potongan</th><th>Total diterima</th><th>Slip</th></tr>
  ${payrollRows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.role)}</td><td>${r.days}</td><td>${rupiah(r.base)}</td><td>${rupiah(r.allow)}</td><td>${rupiah(r.deduct)}</td><td><b>${rupiah(r.total)}</b></td><td><button class="btn secondary" onclick="printOneSlip(${r.id})">Cetak</button></td></tr>`).join('')}
  </table></div></div>
@@ -468,15 +468,12 @@ function slipHTML(r,sequence=1){return `<article class="slip">
   <div><div>Menyetujui</div><div class="slip-sign-space"></div><div class="slip-sign-name">Aziz Ammar, S.T.</div></div>
  </div>
  </article>`}
-function printOneSlip(id){
- const index=payrollRows.findIndex(x=>x.id===id);if(index<0)return;
- const r=payrollRows[index],sequence=index+1;
- const w=window.open('','_blank');if(!w){toast('Izinkan pop-up browser untuk mencetak slip.');return}
- w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Slip Gaji - ${esc(r.name)}</title><style>
+function payrollPrintStyles(){return `
  @page{size:A4 portrait;margin:0}
  *{box-sizing:border-box}
  html,body{width:210mm;margin:0;padding:0;font-family:"Times New Roman",serif;color:#000;background:#fff}
  .slip-pair{width:210mm;height:297mm;padding:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8mm;overflow:hidden;page-break-after:always;break-after:page}
+ .slip-pair:last-child{page-break-after:auto;break-after:auto}
  .slip{width:180mm;height:80mm;min-height:80mm;max-height:80mm;flex:0 0 80mm;margin:0;padding:3mm 4mm;border:2.2pt solid #000;overflow:hidden;display:flex;flex-direction:column;background:#fff;color:#000;font-family:"Times New Roman",serif}
  .slip-header{display:grid;grid-template-columns:17mm 1fr;align-items:center;gap:2mm;text-align:center;border-bottom:1pt solid #000;padding-bottom:1.5mm;margin:0 0 1.5mm}
  .slip-logo{width:15mm;height:15mm;object-fit:contain;margin:auto}
@@ -486,9 +483,29 @@ function printOneSlip(id){
  .slip-details{width:100%;font-size:8pt;line-height:1.12;border-collapse:collapse;color:#000}
  .slip-details td{padding:.25mm .6mm;border:0}
  .slip-signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:1mm;border-top:1pt solid #000;margin-top:auto;padding-top:1.5mm;text-align:center;font-size:7.5pt;color:#000}
- .slip-sign-space{height:17mm}.slip-sign-name{font-size:7pt;white-space:nowrap;color:#000}
- </style></head><body><div class="slip-pair">${slipHTML(r,sequence)}${slipHTML(r,sequence)}</div><script>window.onload=()=>window.print()<\/script></body></html>`);
+ .slip-sign-space{height:17mm;min-height:17mm;display:block;flex:0 0 17mm}
+ .slip-sign-name{font-size:7pt;white-space:nowrap;color:#000}
+`;}
+function openPayrollPrintWindow(title,bodyHtml){
+ const w=window.open('','_blank');
+ if(!w){toast('Izinkan pop-up browser untuk mencetak slip.');return}
+ w.document.open();
+ w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title><style>${payrollPrintStyles()}</style></head><body>${bodyHtml}<script>
+ window.onload=()=>{setTimeout(()=>window.print(),250)};
+ <\/script></body></html>`);
  w.document.close();
+}
+function printAllSlips(){
+ if(!payrollRows.length){toast('Belum ada data slip gaji untuk dicetak.');return}
+ const body=payrollRows.map((r,i)=>`<div class="slip-pair">${slipHTML(r,i+1)}${slipHTML(r,i+1)}</div>`).join('');
+ openPayrollPrintWindow('Cetak Semua Slip Gaji SPPG',body);
+}
+
+function printOneSlip(id){
+ const index=payrollRows.findIndex(x=>x.id===id);if(index<0)return;
+ const r=payrollRows[index],sequence=index+1;
+ const body=`<div class="slip-pair">${slipHTML(r,sequence)}${slipHTML(r,sequence)}</div>`;
+ openPayrollPrintWindow('Slip Gaji - '+esc(r.name),body);
 }
 
 function exportPayrollCSV(){
